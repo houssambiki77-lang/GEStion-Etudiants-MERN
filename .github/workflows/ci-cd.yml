@@ -30,14 +30,14 @@ jobs:
           node-version: 22
           cache: npm
 
-      - name: Install dependencies
+      - name: Install frontend dependencies
         run: npm ci
 
       - name: Build React application
         run: npm run build
 
       - name: Install backend dependencies
-        run: npm install
+        run: npm ci
         working-directory: backend
 
       - name: Set up Docker Buildx
@@ -73,17 +73,18 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
+          logout: true
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v7
         with:
           context: .
           push: true
-          tags: abdessamadmakdad443368/gestion-etudiants-docker:latest
+          tags: hossambouykidaren/gestion-etudiants-docker:latest
 
       - name: Build and push backend Docker image
         uses: docker/build-push-action@v7
         with:
           context: ./backend
           push: true
-          tags: abdessamadmakdad443368/gestion-etudiants-backend:latest
+          tags: hossambouykidaren/gestion-etudiants-backend:latest
