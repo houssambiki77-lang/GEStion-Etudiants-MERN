@@ -9,6 +9,7 @@ on:
   pull_request:
     branches:
       - main
+      - feature/docker
   workflow_dispatch:
 
 permissions:
